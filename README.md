@@ -52,9 +52,9 @@ The Lakehouse supplies what you would otherwise declare by hand:
 - **Column descriptions:** taken from Delta column comments (`ALTER TABLE ... ALTER COLUMN ... COMMENT '...'`). They feed the Aligned score.
 - **Last write time:** taken from the Delta log. It drives the Timely score when no `updated_column` is declared.
 
-Anything in your YAML wins over what is discovered.
+Anything in your YAML wins over what is discovered. For a Lakehouse that isn't attached, pass `tables={"orders": "abfss://..."}` and `storage_options`. From the command line, run `strata-check --lakehouse /lakehouse/default [strata.yaml]`.
 
-For how each responsibility maps to Fabric features, see [Achieving STRATA using Microsoft Fabric](https://thedatagrill.com/strata/fabric). For a Lakehouse that isn't attached, pass `tables={"orders": "abfss://..."}` and `storage_options`. From the command line, run `strata-check --lakehouse /lakehouse/default [strata.yaml]`.
+For how each responsibility maps to Fabric features, see [Achieving STRATA using Microsoft Fabric](https://thedatagrill.com/strata/fabric).
 
 ## Status
 
