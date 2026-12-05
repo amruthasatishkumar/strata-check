@@ -63,7 +63,7 @@ def read_table(uri: str, max_rows: int | None = 100_000,
     data = dataset.head(max_rows) if max_rows else dataset.to_table()
     comments = {f.name: f.metadata["comment"] for f in dt.schema().fields
                 if f.metadata and f.metadata.get("comment")}
-    history = dt.history(1)
+    history = list(dt.history(1))  # deltalake 1.x returns a generator
     last = (datetime.fromtimestamp(history[0]["timestamp"] / 1000, tz=timezone.utc)
             if history else None)
     return data.to_pandas(), comments, last

@@ -1,7 +1,8 @@
 """Core result types for STRATA checks.
 
-STRATA (A Layered Data Architecture for Reliable Enterprise AI) scores data
-on six dimensions: Sourced, Traceable, Retrievable, Aligned, Timely, Audited.
+STRATA (six responsibilities behind every reliable AI answer, see
+https://thedatagrill.com/strata) scores data on six dimensions: Sourced,
+Traceable, Retrievable, Aligned, Timely, Audited.
 Every check returns a CheckResult; results roll up into a Scorecard.
 """
 from __future__ import annotations

@@ -5,12 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "strata-check"
 version = "0.0.1"
-description = "Score your data on the STRATA dimensions (Sourced, Traceable, Retrievable, Aligned, Timely, Audited) before AI agents and RAG systems use it"
+description = "Score your data on the six STRATA responsibilities (Sourced, Traceable, Retrievable, Aligned, Timely, Audited) before AI agents and RAG systems use it"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Amrutha Satishkumar" }]
 dependencies = ["pandas>=2.0", "pyyaml>=6.0"]
+
+[project.urls]
+Homepage = "https://thedatagrill.com/strata"
+"STRATA on Fabric" = "https://thedatagrill.com/strata/fabric"
+Source = "https://github.com/amruthasatishkumar/strata-check"
 
 [project.optional-dependencies]
 parquet = ["pyarrow>=14"]
