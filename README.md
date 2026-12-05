@@ -1,17 +1,19 @@
 # strata-check
 
-Score your data on the six **STRATA** dimensions before an AI agent or RAG system relies on it.
+Score your data on the six **STRATA** responsibilities before an AI agent or RAG system relies on it.
 
-STRATA (A Layered Data Architecture for Reliable Enterprise AI) holds that reliable enterprise AI needs more than clean data:
+STRATA is a framework by Amrutha Satishkumar: six responsibilities behind every reliable AI answer. The framework, its questions and a printable scorecard live at [thedatagrill.com/strata](https://thedatagrill.com/strata). This tool automates the parts of that check that can be read from the data and its metadata. It does not replace answering the six questions for your own assistant and task.
 
-| Dimension | Question | Checks in this release |
+| Responsibility | The question it asks | Checks in this release |
 |---|---|---|
-| **Sourced** | Is the data authoritative? | owner and system of record declared; duplicate entities |
-| **Traceable** | Can an answer be traced to its origin? | stable row IDs; declared lineage; chunk provenance |
-| **Retrievable** | Can the AI find what it needs? | index coverage; chunk size |
-| **Aligned** | Is the data tied to business meaning? | column descriptions; numeric units; ambiguous names |
-| **Timely** | Is it current enough? | freshness against a declared SLA |
-| **Audited** | Is reliability measured continuously? | eval set present and recent; agent logs kept |
+| **Sourced** | Which authority applies to this domain, tenant and time? | owner and system of record declared; duplicate entities |
+| **Traceable** | Which inputs and transformations produced this artifact? | stable row IDs; declared lineage; chunk provenance |
+| **Retrievable** | Did enough eligible evidence reach the consumer? | index coverage; chunk size |
+| **Aligned** | Did the system use the intended business meaning? | column descriptions; numeric units; ambiguous names |
+| **Timely** | Was the evidence valid and available within the task's tolerance? | freshness against a declared SLA |
+| **Audited** | Can we detect, investigate and act on violations? | eval set present and recent; agent logs kept |
+
+A low score shows where to look first, not what to fix first. Prioritize by consequence, exposure, evidence and dependencies, as the framework page explains.
 
 ## Quick start
 
@@ -50,7 +52,9 @@ The Lakehouse supplies what you would otherwise declare by hand:
 - **Column descriptions:** taken from Delta column comments (`ALTER TABLE ... ALTER COLUMN ... COMMENT '...'`). They feed the Aligned score.
 - **Last write time:** taken from the Delta log. It drives the Timely score when no `updated_column` is declared.
 
-Anything in your YAML wins over what is discovered. For a Lakehouse that isn't attached, pass `tables={"orders": "abfss://..."}` and `storage_options`. From the command line, run `strata-check --lakehouse /lakehouse/default [strata.yaml]`.
+Anything in your YAML wins over what is discovered.
+
+For how each responsibility maps to Fabric features, see [Achieving STRATA using Microsoft Fabric](https://thedatagrill.com/strata/fabric). For a Lakehouse that isn't attached, pass `tables={"orders": "abfss://..."}` and `storage_options`. From the command line, run `strata-check --lakehouse /lakehouse/default [strata.yaml]`.
 
 ## Status
 
@@ -72,4 +76,4 @@ generated `scorecard.md` reports are ignored by Git.
 
 ## Licence
 
-MIT
+The code in this repository is MIT licensed. The STRATA framework, its questions and scorecard are by Amrutha Satishkumar and shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit and link to [thedatagrill.com/strata](https://thedatagrill.com/strata) when you reuse them.
